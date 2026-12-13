@@ -12,6 +12,7 @@ anche tu.
 
 | Progetto | Cosa fa |
 |---|---|
+| [**ONDA**](https://github.com/francescogruner/francescogruner/tree/main/onda) | Stampa fino a un minuto di voce su carta e riascoltalo da una foto. Funziona offline in un solo file HTML · [Scarica la demo](https://github.com/francescogruner/francescogruner/raw/refs/heads/main/onda/ONDA-offline.zip) |
 | [omissis](https://github.com/francescogruner/omissis) | Usi ChatGPT, Claude e Copilot senza consegnare i tuoi dati: nomi, email, IBAN e password diventano segnaposto prima che il prompt lasci il PC. Tutto in locale · [omissis.eu](https://omissis.eu) |
 | [kb-locale](https://github.com/francescogruner/kb-locale) | Base di conoscenza privata da video, audio, PDF e slide, con citazione del minuto esatto |
 | [sophon-flash-voce-amd](https://github.com/francescogruner/sophon-flash-voce-amd) | La voce di Sophon-Realtime in italiano su una GPU AMD: primo suono in 0,2 secondi, audio al doppio del tempo reale |
