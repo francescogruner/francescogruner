@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<title>ONDA — La carta sa cantare</title>
+<meta name="description" content="Registra la voce, stampa l’onda e riascoltala da una foto. ONDA elabora tutto nel browser e funziona anche offline.">
+<link rel="canonical" href="https://francescogruner.github.io/francescogruner/onda/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMjYzYWVjIiByeD0iMTQiLz48cGF0aCBkPSJNMTEgMzB2NG03LTExdjE4bTctMjN2MjhtNy0xOXYxMG03LTE5djI4bTctMjN2MThtNy0xMXY0IiBzdHJva2U9IndoaXRlIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ONDA — La carta sa cantare">
+<meta property="og:description" content="L’audio è nei punti stampati. Registra la tua voce, stampala e riascoltala da una foto.">
+<meta property="og:image" content="https://francescogruner.github.io/francescogruner/onda/preview.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="650">
+<meta property="og:image:alt" content="ONDA — Paper can sing. Blue hour, an eight-second sound encoded in a printed wave.">
+<meta property="og:url" content="https://francescogruner.github.io/francescogruner/onda/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Francesco Gruner">
 <!-- ONDA 0.1.0
 MIT License
 
@@ -25,12 +40,12 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
-<meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5ee">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>ONDA — Paper audio studio</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--ink:#191a20;--blue:#263aec;--sheet:#f6f5ee;--line:#c9cac4;--green:#066344;--red:#b63411}
@@ -86,6 +101,16 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 @media(max-width:980px){main{gap:26px}.stage{padding:21px 18px}.paper{width:94%}.action,.download{padding:13px 10px;font-size:14px}.paperBox{min-height:260px}.action{white-space:normal}.stamp,.bottomStamp .mono{font-size:9px}}
 @media(max-width:790px){.wrap{width:min(91vw,560px)}header{height:68px}.logo{font-size:25px}.logo svg{width:36px}.flag{font-size:10px}.hstack{gap:11px}header .source{display:none}main{display:flex;flex-direction:column;gap:20px;padding:19px 0 28px}.tabs{margin-bottom:20px}.tab{min-height:37px;padding-bottom:10px}.desc{margin:14px 0 18px}.audioCard{margin-top:17px;padding:14px 0 0}#progress{height:39px;margin-top:8px}.stage{min-height:420px;padding:16px}.paperBox{padding:28px 4px}.paper h2{font-size:clamp(22px,6vw,33px)}h1{font-size:clamp(49px,12.7vw,66px)}.faq{grid-template-columns:1fr;gap:22px}.download,.action{min-height:48px}#readZone{min-height:270px}.scan{width:95%;padding:24px 12px}.hint{margin-top:10px}.paper:before{height:23px}}
 @media(max-width:375px){.flag{letter-spacing:0}.action,.download{font-size:13px}.stage{padding:12px}.mono{letter-spacing:.3px}.stamp{letter-spacing:.3px}.hstack{gap:8px}.tabs{gap:17px}}
+
+.webBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-top:1px solid var(--ink);flex-wrap:wrap}
+.webBar a,.webBar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:bold;padding:10px 0;min-height:44px}
+.webBar a{text-decoration:none}.webBar a:hover,.webBar button:hover{text-decoration:underline;text-underline-offset:4px}
+.webBar .get{color:var(--blue)}.webBar svg{width:18px;height:18px}
+.webBar .share{background:var(--ink);color:white;padding:11px 17px;border-radius:100px}
+.webBar .share:hover{text-decoration:none}
+.faq{border-color:var(--line)}
+#copybox{width:100%;border:1px solid var(--blue);color:var(--blue);background:white;border-radius:6px;padding:.65rem}
+@media(max-width:620px){.webBar{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;gap:4px 8px}.webBar a,.webBar button{font-size:13px}.webBar .get{justify-content:flex-start}.webBar .demo{justify-content:flex-end}.webBar .share,#copybox{grid-column:span 2}}
 </style></head>
 <body><div class="wrap">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -147,6 +172,13 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 <button id="demoRead" class="link" data-t="try"></button></div></div>
 <p class="hint" hidden id="scanHint" data-t="scanHint"></p>
 </div></main>
+<nav class="webBar" aria-label="ONDA">
+<a class="get" href="./ONDA-offline.zip" download="ONDA-offline.zip"><svg aria-hidden="true"><use href="#save"/></svg><span data-t="offlineLink">Scarica ONDA offline</span></a>
+<a class="demo" href="./blue-hour.pdf" target="_blank" rel="noopener noreferrer"><span data-t="sampleLink">PDF di prova</span> ↗</a>
+<button id="shareSite" class="share"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M6 11H3v10h18V11h-3"/></svg><span id="shareText" data-t="shareSite">Condividi ONDA</span></button>
+<input id="copybox" readonly hidden aria-label="URL">
+</nav>
+<noscript>Per leggere e creare le onde, apri questa pagina con JavaScript attivo. This audio studio requires JavaScript.</noscript>
 <div class="faq">
 <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
 <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
@@ -608,6 +640,7 @@ async function pdfFile(parts,name){
   return new Blob(bytes,{type:'application/pdf'});
 }
 const words={
+offlineLink:['Scarica ONDA offline','Download offline kit'],sampleLink:['PDF di prova','Sample PDF'],shareSite:['Condividi ONDA','Share ONDA'],copied:['Link copiato','Link copied'],
 local:['Solo in locale','Local only'],create:['Crea','Create'],read:['Leggi','Read'],
 hero:['La carta','Paper'],hero2:['sa cantare.','can sing.'],
 intro:['Registra fino a un minuto di voce o apri un file. Stampa l’onda e riascoltala da una foto, anche offline.','Record up to a minute or open a sound file. Print the wave, then play it back from a photo, even offline.'],
@@ -951,5 +984,20 @@ window.addEventListener('drop',e=>{
   if(files[0].type.startsWith('image/')){setMode('read');loadPhotos(files)}
   else{setMode('create');openAudio(files[0])}
 });
+// Only the public address is passed to the share sheet. No recording or filename.
+const publicAddress='https://francescogruner.github.io/francescogruner/onda/';
+el('shareSite').onclick=async()=>{
+  if(navigator.share){
+    try{await navigator.share({title:'ONDA',url:publicAddress});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  try{
+    await navigator.clipboard.writeText(publicAddress);
+    el('shareText').textContent=tr('copied');
+    setTimeout(()=>{el('shareText').textContent=tr('shareSite')},2500);
+  }catch{
+    const box=el('copybox');box.hidden=false;box.value=publicAddress;box.select();
+  }
+};
 refresh();build(true);
 </script></body></html>
