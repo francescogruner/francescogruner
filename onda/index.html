@@ -111,6 +111,7 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 .faq{border-color:var(--line)}
 #copybox{width:100%;border:1px solid var(--blue);color:var(--blue);background:white;border-radius:6px;padding:.65rem}
 @media(max-width:620px){.webBar{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;gap:4px 8px}.webBar a,.webBar button{font-size:13px}.webBar .get{justify-content:flex-start}.webBar .demo{justify-content:flex-end}.webBar .share,#copybox{grid-column:span 2}}
+.playable:before{content:'';display:inline-block;vertical-align:-1px;margin-right:10px;border:6px solid transparent;border-left:10px solid var(--blue);border-right:none}
 </style></head>
 <body><div class="wrap">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -122,7 +123,7 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 </defs></svg>
 <header><div class="logo"><svg viewBox="0 0 48 36"><use href="#wave"/></svg>ONDA</div>
 <div class="hstack"><span class="flag" data-t="local"></span><button id="lang" class="lang"></button>
-<a class="source" href="https://github.com/francescogruner/francescogruner/tree/main/onda" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></header>
+<a class="source" href="https://github.com/francescogruner/francescogruner/tree/main/onda" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.13em" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div></header>
 <main><div class="left">
 <div class="tabs"><button class="tab" id="createTab" aria-pressed="true"><svg><use href="#plus"/></svg><span data-t="create"></span></button>
 <button class="tab" id="readTab" aria-pressed="false"><svg><use href="#photo"/></svg><span data-t="read"></span></button></div>
@@ -156,7 +157,7 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 </section>
 </div>
 <div class="stage" id="stage">
-<div class="panelHead"><span class="kicker" id="kicker"></span><button id="test"><span data-t="verify"></span> ↗</button></div>
+<div class="panelHead"><span class="kicker" id="kicker"></span><button id="test"><span data-t="verify"></span> <svg aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.13em" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></button></div>
 <div id="compose">
 <div class="paperBox"><div class="paper">
 <div class="stamp"><span>ONDA &nbsp; / &nbsp; 02</span><span id="index">01  /  01</span></div>
@@ -174,7 +175,7 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 </div></main>
 <nav class="webBar" aria-label="ONDA">
 <a class="get" href="./ONDA-offline.zip" download="ONDA-offline.zip"><svg aria-hidden="true"><use href="#save"/></svg><span data-t="offlineLink">Scarica ONDA offline</span></a>
-<a class="demo" href="./blue-hour.pdf" target="_blank" rel="noopener noreferrer"><span data-t="sampleLink">PDF di prova</span> ↗</a>
+<a class="demo" href="./blue-hour.pdf" target="_blank" rel="noopener noreferrer"><span data-t="sampleLink">PDF di prova</span> <svg aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.13em" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <button id="shareSite" class="share"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M6 11H3v10h18V11h-3"/></svg><span id="shareText" data-t="shareSite">Condividi ONDA</span></button>
 <input id="copybox" readonly hidden aria-label="URL">
 </nav>
@@ -184,7 +185,7 @@ footer .mono{letter-spacing:.5px}.drag{outline:5px dashed #ffbb70;outline-offset
 <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
 <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
 </div>
-<footer><span class="mono">ONDA &nbsp; 0.1.0 &nbsp; / &nbsp; <span data-t="lab"></span></span><a href="https://github.com/francescogruner/francescogruner/tree/main/onda" rel="noopener noreferrer" target="_blank">Francesco Gruner ↗</a></footer>
+<footer><span class="mono">ONDA &nbsp; 0.1.0 &nbsp; / &nbsp; <span data-t="lab"></span></span><a href="https://github.com/francescogruner/francescogruner/tree/main/onda" rel="noopener noreferrer" target="_blank">Francesco Gruner <svg aria-hidden="true" style="width:1em;height:1em;display:inline-block;vertical-align:-.13em" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></footer>
 </div><script>
 
 'use strict';
@@ -900,7 +901,11 @@ function playlist(i=0){
 function drawList(){
   const list=el('list');list.replaceChildren();
   function add(left,right,action){
-    const row=document.createElement('button');row.className='part';row.textContent=left;
+    const row=document.createElement('button');row.className='part';
+    const label=document.createElement('b');
+    label.textContent=left.replace(/^▶\s*/, '');
+    if(action)label.className='playable';
+    row.append(label);
     const tag=document.createElement('span');tag.textContent=right;row.append(tag);
     if(action)row.onclick=action;else row.disabled=true;
     list.append(row);
