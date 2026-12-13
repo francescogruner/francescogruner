@@ -2,7 +2,9 @@
 
 # ONDA · La carta sa cantare
 
-**Prova a mettere il telefono in modalità aereo.** Apri ONDA, scegli una foto dell’onda e premi Play. I puntini sulla carta contengono l’audio. La registrazione resta leggibile anche senza un sito che la ospiti.
+**[Apri ONDA nel browser →](https://francescogruner.github.io/francescogruner/onda/)**
+
+Premi **Prova la lettura** e poi Play. I puntini sulla carta contengono l’audio. Per usare ONDA anche senza connessione, scarica il pacchetto offline.
 
 [**Scarica ONDA 0.1.0 per uso offline**](https://github.com/francescogruner/francescogruner/raw/refs/heads/main/onda/ONDA-offline.zip) &nbsp; · &nbsp; [PDF da stampare](examples/blue-hour.pdf) &nbsp; · &nbsp; [English](#english) &nbsp; · &nbsp; [Come funziona](FORMAT.md)
 
@@ -10,7 +12,7 @@
 
 ## Ascolta la prima pagina
 
-1. Estrai lo ZIP e apri **ONDA.html** in un browser recente. Suggerisco Chrome su computer per la prima prova.
+1. [Apri il sito](https://francescogruner.github.io/francescogruner/onda/) oppure estrai lo ZIP e apri **ONDA.html** in un browser recente. Suggerisco Chrome su computer per la prima prova.
 2. Premi **Prova la lettura**. Il lettore recupera gli otto secondi di *Blue hour* dai pixel della pagina che hai appena creato. Premi Play.
 3. Per una verifica indipendente vai su **Leggi → Scegli foto** e apri [il PNG originale](examples/blue-hour.png). Il banner in alto è solo un’anteprima.
 4. Per il test su carta, stampa [il PDF A4](examples/blue-hour.pdf) al 100% su carta opaca. Fotografa l’onda da vicino in orizzontale, includi i quattro quadratini e lascia un bordo bianco. Tieni il telefono parallelo al foglio.
@@ -39,9 +41,9 @@ I test digitali coprono la ricostruzione delle onde, la correzione di errori, il
 
 **Print a sound and play it from a photo.** ONDA stores the audio bytes in the wave itself. The studio runs locally in one HTML file, with no external scripts, tracking or account.
 
-[**Download the offline kit**](https://github.com/francescogruner/francescogruner/raw/refs/heads/main/onda/ONDA-offline.zip) · [Print the sample](examples/blue-hour.pdf) · [Format and tests](FORMAT.md)
+[**Try ONDA in your browser**](https://francescogruner.github.io/francescogruner/onda/) · [**Download the offline kit**](https://github.com/francescogruner/francescogruner/raw/refs/heads/main/onda/ONDA-offline.zip) · [Print the sample](examples/blue-hour.pdf) · [Format and tests](FORMAT.md)
 
-1. Extract the ZIP and open **ONDA.html** in a recent browser. Switch to English with **EN** if needed.
+1. [Open the site](https://francescogruner.github.io/francescogruner/onda/) or extract the ZIP and open **ONDA.html** in a recent browser. Switch to English with **EN** if needed.
 2. Choose **Test scan**, then Play. Or open **Read → Choose photos** and select [blue-hour.png](examples/blue-hour.png).
 3. Print the sample at actual size on matte A4 paper. Take a close, sharp landscape photo of a wave with all four square markers and some white margin. Try reading it offline.
 4. Use **Record** or **Open audio** to make your own. Select up to 60 seconds with a compatible WebCodecs Opus encoder, or 12 seconds with the built-in PCM fallback. Save the PDF to keep every wave.
